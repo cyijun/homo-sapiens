@@ -1,0 +1,44 @@
+# LLM Tool Call Proxy 配置文件
+
+# 服务器配置
+server:
+  # 服务器监听地址
+  host: "127.0.0.1"
+  # 服务器端口
+  port: 8888
+  # API Key验证（从环境变量读取）
+  api_key: "${PROXY_API_KEY:default-key}"
+  # 是否验证API Key
+  require_api_key: false
+
+# 上游LLM配置
+upstream:
+  # 上游服务器URL（硅基流动API）
+  url: "https://api.siliconflow.cn/v1"
+  # 上游API Key（从环境变量读取）
+  api_key: "${SILICONFLOW_API_KEY:}"
+  # 上游模型名称
+  model: "Qwen/Qwen2-7B-Instruct"
+  # 请求超时（秒）
+  timeout: 120
+
+# 工具配置
+tools:
+  # 系统提示词中的工具占位符
+  placeholder: "{tools_xml}"
+  # 是否启用工具调用
+  enabled: true
+
+# 响应配置
+response:
+  # 是否支持流式响应
+  stream_enabled: true
+  # 流式响应延迟（毫秒）
+  stream_delay: 0
+
+# 日志配置
+logging:
+  # 日志级别
+  level: "INFO"
+  # 日志格式
+  format: "json"
