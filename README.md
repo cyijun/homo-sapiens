@@ -393,7 +393,7 @@ A: 可以。在`config/config.yaml`中修改`tools.placeholder`配置。
 
 ## 许可证
 
-MIT License
+[MITNC-1.0](LICENSE)
 
 ## 贡献
 
